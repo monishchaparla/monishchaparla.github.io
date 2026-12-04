@@ -32,7 +32,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "carbontrace",
-    title: "CarbonTrace AI",
+    title: "CarbonTrace",
     tag: "AI · ESG · Full-stack",
     year: "2026",
     blurb:
@@ -46,7 +46,7 @@ export const projects: Project[] = [
     stack: ["Python", "FastAPI", "Gemini", "Next.js", "TypeScript", "pdf.js", "Vercel"],
     links: [
       { label: "Live demo", href: "https://carbontrace-three.vercel.app" },
-      { label: "Source on GitHub", href: "https://github.com/monishchaparla/carbontrace-ai" },
+      { label: "Source on GitHub", href: "https://github.com/monishchaparla/carbontrace" },
     ],
     metrics: [
       { label: "Factor match (held-out)", value: "100%" },
@@ -57,7 +57,7 @@ export const projects: Project[] = [
   },
   {
     id: "pathguard",
-    title: "PathGuard-AI",
+    title: "PathGuard",
     tag: "Computer Vision · Geospatial",
     year: "2026",
     blurb:
@@ -69,7 +69,7 @@ export const projects: Project[] = [
       "Matches the road to its contractor and defect-liability period, then generates a Clause 17 statutory notice.",
     ],
     stack: ["Python", "YOLOv8", "Supabase", "PostGIS", "Uber H3", "Streamlit"],
-    links: [{ label: "Source on GitHub", href: "https://github.com/monishchaparla/PathGuard-AI" }],
+    links: [{ label: "Source on GitHub", href: "https://github.com/monishchaparla/PathGuard" }],
     hue: "linear-gradient(145deg,#e50914 0%,#7a0a10 55%,#1a0507 100%)",
   },
   {
@@ -219,7 +219,7 @@ export const seasons = [
     title: "B.Tech, CSE & Software Engineering",
     years: "2024 – 2028",
     place: "Andhra University, Visakhapatnam",
-    line: "CGPA 8.7 in year one. Amazon ML Challenge 2026, PathGuard-AI and more.",
+    line: "CGPA 8.7 in year one. Amazon ML Challenge 2026, PathGuard and more.",
   },
 ];
 
@@ -244,7 +244,7 @@ export const resume = {
   portfolio: "https://monish-portfolio-rho.vercel.app",
   headline: "B.Tech Computer Science & Software Engineering | Software Development | Machine Learning",
   summary:
-    "Computer Science undergraduate at Andhra University (CGPA 8.7/10) who builds and deploys AI products end to end. Shipped CarbonTrace AI, an audit-grade carbon accounting app with measured accuracy on a held-out benchmark, built PathGuard-AI for road-damage detection with YOLOv8, and scored 99.6% recall in the Amazon ML Challenge 2026. Seeking software development and machine learning internships.",
+    "Computer Science undergraduate at Andhra University (CGPA 8.7/10) who builds and deploys AI products end to end. Shipped CarbonTrace, an audit-grade carbon accounting app with measured accuracy on a held-out benchmark, built PathGuard for road-damage detection with YOLOv8, and scored 99.6% recall in the Amazon ML Challenge 2026. Seeking software development and machine learning internships.",
   coursework:
     "Data Structures & Algorithms, DBMS, Object-Oriented Programming, Operating Systems, Computer Networks, Web Technologies, Software Engineering",
   education: [
