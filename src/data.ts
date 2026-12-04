@@ -107,7 +107,10 @@ export const projects: Project[] = [
       "Health Connect sync API built and idempotent; the Android companion that feeds it is planned (dashboard shows labelled sample data until then).",
     ],
     stack: ["Next.js", "FastAPI", "Gemini", "Expo", "Health Connect"],
-    links: [{ label: "Source on GitHub", href: "https://github.com/monishchaparla/health-buddy" }],
+    links: [
+      { label: "Live demo", href: "https://health-buddy-web.vercel.app" },
+      { label: "Source on GitHub", href: "https://github.com/monishchaparla/health-buddy" },
+    ],
     metrics: [
       { label: "Parser recall (basic)", value: "98.4%" },
       { label: "Parser recall (hard)", value: "93.3%" },
@@ -161,15 +164,20 @@ export const projects: Project[] = [
     title: "Real-time CRDT collaborative editor",
     tag: "Distributed systems · Full-stack",
     year: "2026",
-    blurb: "Planned: real-time collaborative text editing built on a sequence CRDT, with WebSocket sync and offline merge.",
+    blurb:
+      "A collaborative plain-text editor on a sequence CRDT written from scratch in TypeScript, so every copy converges to the same text whatever order edits arrive in.",
     bullets: [
-      "Sequence CRDT with WebSocket sync and offline merge.",
-      "Presence for who is editing where.",
-      "Randomised convergence tests.",
+      "RGA sequence CRDT with a state-vector handshake for catching up after offline edits.",
+      "Randomised convergence harness: 5,000 seeds, 0 failures.",
+      "WebSocket sync server with SQLite persistence, plus load tests across 2 to 128 clients.",
+      "The public demo syncs between tabs of one browser, since Vercel cannot host the WebSocket server. Browser checks for two-tab editing, presence and offline reload are not yet recorded.",
     ],
-    stack: ["TypeScript", "Node", "WebSockets", "React"],
-    links: [{ label: "Source on GitHub", href: "https://github.com/monishchaparla/crdt-collab-editor" }],
-    note: "Planned. Implementation not started yet.",
+    stack: ["TypeScript", "Node", "WebSockets", "SQLite", "CodeMirror 6", "Vite"],
+    links: [
+      { label: "Live demo", href: "https://crdt-collab-editor-six.vercel.app/doc/demo" },
+      { label: "Source on GitHub", href: "https://github.com/monishchaparla/crdt-collab-editor" },
+    ],
+    note: "In development.",
     hue: "linear-gradient(145deg,#1d4ed8 0%,#1f2937 55%,#0b0f14 100%)",
   },
   {
@@ -190,7 +198,7 @@ export const projects: Project[] = [
   },
   {
     id: "resume-analyzer",
-    title: "AI Resume Analyzer",
+    title: "Resume Analyzer",
     tag: "NLP · Full-stack",
     year: "2024",
     blurb:
