@@ -46,21 +46,21 @@ const certs = [
 const link = (t, h) => (h ? `<a href="${h}">${esc(t)}</a>` : esc(t));
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${profile.name} - Resume</title>
 <style>
-@page { size: A4; margin: 8mm 12mm; }
+@page { size: A4; margin: 7mm 11mm; }
 * { box-sizing: border-box; }
-body { font: 9.5pt/1.22 "Calibri", "Segoe UI", Arial, sans-serif; color: #111; margin: 0; font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0; } /* ATS: no fi/fl ligature glyphs in extracted text */
+body { font: 9.3pt/1.20 "Calibri", "Segoe UI", Arial, sans-serif; color: #111; margin: 0; font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0; } /* ATS: no fi/fl ligature glyphs in extracted text */
 a { color: ${ACCENT}; text-decoration: none; }
 h1 { font-size: 22pt; margin: 0; letter-spacing: .5px; color: ${ACCENT}; }
 .sub { color: #333; margin: 1px 0 3px; }
 .contact { color: #222; font-size: 8.8pt; }
 .contact span + span::before { content: "  |  "; color: #888; }
-h2 { font-size: 10.5pt; letter-spacing: .6px; color: ${ACCENT}; border-bottom: 1.2px solid ${ACCENT}; padding-bottom: 1px; margin: 5px 0 2px; text-transform: uppercase; }
+h2 { font-size: 10pt; letter-spacing: .5px; color: ${ACCENT}; border-bottom: 1.2px solid ${ACCENT}; padding-bottom: 1px; margin: 4px 0 2px; text-transform: uppercase; }
 .row { display: flex; justify-content: space-between; gap: 8px; }
 .row b { font-weight: 700; }
 .muted { color: #444; }
 ul { margin: 1px 0 3px 15px; padding: 0; }
 li { margin: 0 0 1px; }
-.item { margin-bottom: 3px; break-inside: avoid; }
+.item { margin-bottom: 2.5px; break-inside: avoid; }
 .skills div { margin-bottom: 1.5px; }
 </style></head><body>
 <h1>${esc(profile.name.toUpperCase())}</h1>
@@ -114,6 +114,13 @@ execFileSync(chrome, [
   pathToFileURL(htmlPath).href,
 ], { stdio: "ignore", timeout: 60000 });
 copyFileSync(pdfPath, path.resolve("public", "Chaparla_Monish_Resume.pdf"));
+copyFileSync(pdfPath, path.resolve("..", "Chaparla_Monish_Resume.pdf"));
+if (existsSync(path.resolve("..", "resume"))) {
+  copyFileSync(pdfPath, path.resolve("..", "resume", "Chaparla_Monish_Resume.pdf"));
+}
+if (existsSync(path.resolve("dist"))) {
+  copyFileSync(pdfPath, path.resolve("dist", "Chaparla_Monish_Resume.pdf"));
+}
 
 // ---------- DOCX ----------
 const FONT = "Calibri";
@@ -169,5 +176,11 @@ const doc = new Document({
     children,
   }],
 });
-writeFileSync(path.resolve(OUT, "Chaparla_Monish_Resume.docx"), await Packer.toBuffer(doc));
-console.log("resume built: PDF + DOCX + HTML in /resume, PDF copied to /public");
+const docxBuffer = await Packer.toBuffer(doc);
+const docxPath = path.resolve(OUT, "Chaparla_Monish_Resume.docx");
+writeFileSync(docxPath, docxBuffer);
+copyFileSync(docxPath, path.resolve("..", "Chaparla_Monish_Resume.docx"));
+if (existsSync(path.resolve("..", "resume"))) {
+  copyFileSync(docxPath, path.resolve("..", "resume", "Chaparla_Monish_Resume.docx"));
+}
+console.log("resume built: PDF + DOCX + HTML in /resume, and synced to /public, /dist, and root workspace");

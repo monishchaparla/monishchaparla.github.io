@@ -101,12 +101,18 @@ export const projects: Project[] = [
     blurb:
       "An Indian family nutrition coach: log meals in English or Telugu by text, photo or barcode, and see each family member's day alongside Health Connect data.",
     bullets: [
+      "Multimodal meal logging in English & Telugu (free-text parser, Gemini plate photos, barcode scan) with deterministic nutrition maths (Mifflin-St Jeor, ICMR RDA).",
+      "Benchmarked meal parser over 84 descriptions in 3 languages (0.98 basic / 0.93 hard recall); family accounts with Health Connect sync.",
       "Separate logins with a family section for managing members, including children under parental consent.",
-      "AI identifies dishes and portions; nutrition and calorie targets are computed deterministically from a food database.",
       "Android companion syncs steps, sleep and heart rate from Health Connect to the same account.",
     ],
     stack: ["Next.js", "FastAPI", "Gemini", "Expo", "Health Connect"],
     links: [{ label: "Source on GitHub", href: "https://github.com/monishchaparla/health-buddy" }],
+    metrics: [
+      { label: "Parser recall (basic)", value: "98.4%" },
+      { label: "Parser recall (hard)", value: "93.3%" },
+      { label: "Foods in database", value: "1,051" },
+    ],
     note: "In development.",
     hue: "linear-gradient(145deg,#65a30d 0%,#3f6212 55%,#0f1a04 100%)",
   },
