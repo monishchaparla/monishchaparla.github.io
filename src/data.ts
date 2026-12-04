@@ -99,12 +99,12 @@ export const projects: Project[] = [
     tag: "AI · Nutrition · Android",
     year: "2026",
     blurb:
-      "An Indian family nutrition coach: log meals in English or Telugu by text, photo or barcode, and see each family member's day alongside Health Connect data.",
+      "An Indian family nutrition coach: log meals in English or Telugu by text, photo or barcode, and see each family member's day with calories, macros, steps and sleep.",
     bullets: [
       "Multimodal meal logging in English & Telugu (free-text parser, Gemini plate photos, barcode scan) with deterministic nutrition maths (Mifflin-St Jeor, ICMR RDA).",
-      "Benchmarked meal parser over 84 descriptions in 3 languages (0.98 basic / 0.93 hard recall); family accounts with Health Connect sync.",
-      "Separate logins with a family section for managing members, including children under parental consent.",
-      "Android companion syncs steps, sleep and heart rate from Health Connect to the same account.",
+      "Benchmarked meal parser over 84 descriptions in 3 languages (0.98 basic / 0.93 hard recall); family accounts with per-member day views.",
+      "One login manages the household: add family members, including children with a parent/guardian consent step.",
+      "Health Connect sync API built and idempotent; the Android companion that feeds it is planned (dashboard shows labelled sample data until then).",
     ],
     stack: ["Next.js", "FastAPI", "Gemini", "Expo", "Health Connect"],
     links: [{ label: "Source on GitHub", href: "https://github.com/monishchaparla/health-buddy" }],
@@ -121,7 +121,7 @@ export const projects: Project[] = [
     title: "LSM key-value store in C++20",
     tag: "Systems · Storage engines",
     year: "2026",
-    blurb: "A key-value storage engine built on a log-structured merge-tree.",
+    blurb: "Planned: a key-value storage engine built on a log-structured merge-tree.",
     bullets: [
       "Memtable plus a write-ahead log with CRC32 checksums for crash recovery.",
       "SSTables with a sparse index and Bloom filters, merged by compaction.",
@@ -129,7 +129,7 @@ export const projects: Project[] = [
     ],
     stack: ["C++20", "CMake", "GoogleTest", "GitHub Actions (ASan/UBSan)"],
     links: [{ label: "Source on GitHub", href: "https://github.com/monishchaparla/lsm-kv-store" }],
-    note: "In development.",
+    note: "Planned. Implementation not started yet.",
     hue: "linear-gradient(145deg,#0f766e 0%,#1f2937 55%,#0b0f14 100%)",
   },
   {
@@ -137,14 +137,14 @@ export const projects: Project[] = [
     title: "Telugu LoRA fine-tune with evals",
     tag: "Machine Learning · NLP",
     year: "2026",
-    blurb: "LoRA/QLoRA fine-tuning of a small open model on Telugu instruction data.",
+    blurb: "Planned: LoRA/QLoRA fine-tuning of a small open model on Telugu instruction data.",
     bullets: [
-      "Fine-tunes with LoRA/QLoRA adapters on Telugu instruction data.",
-      "Evaluates against the base model on held-out Telugu benchmarks.",
+      "Plan: fine-tune with LoRA/QLoRA adapters on Telugu instruction data.",
+      "Plan: evaluate against the base model on held-out Telugu benchmarks.",
     ],
     stack: ["PyTorch", "Hugging Face transformers", "peft"],
     links: [{ label: "Source on GitHub", href: "https://github.com/monishchaparla/telugu-lora-eval" }],
-    note: "In development.",
+    note: "Planned. Implementation not started yet.",
     hue: "linear-gradient(145deg,#c2410c 0%,#1f2937 55%,#0b0f14 100%)",
   },
   {
@@ -152,7 +152,7 @@ export const projects: Project[] = [
     title: "Real-time CRDT collaborative editor",
     tag: "Distributed systems · Full-stack",
     year: "2026",
-    blurb: "Real-time collaborative text editing built on a sequence CRDT, with WebSocket sync and offline merge.",
+    blurb: "Planned: real-time collaborative text editing built on a sequence CRDT, with WebSocket sync and offline merge.",
     bullets: [
       "Sequence CRDT with WebSocket sync and offline merge.",
       "Presence for who is editing where.",
@@ -160,7 +160,7 @@ export const projects: Project[] = [
     ],
     stack: ["TypeScript", "Node", "WebSockets", "React"],
     links: [{ label: "Source on GitHub", href: "https://github.com/monishchaparla/crdt-collab-editor" }],
-    note: "In development.",
+    note: "Planned. Implementation not started yet.",
     hue: "linear-gradient(145deg,#1d4ed8 0%,#1f2937 55%,#0b0f14 100%)",
   },
   {
@@ -168,7 +168,7 @@ export const projects: Project[] = [
     title: "Distributed job queue in Go",
     tag: "Distributed systems · Backend",
     year: "2026",
-    blurb: "A job queue with leased jobs and at-least-once delivery.",
+    blurb: "Planned: a job queue with leased jobs and at-least-once delivery.",
     bullets: [
       "Leased jobs with visibility timeouts; at-least-once delivery with idempotency keys.",
       "Retries with backoff and a dead-letter queue.",
@@ -176,7 +176,7 @@ export const projects: Project[] = [
     ],
     stack: ["Go", "gRPC", "Postgres", "Prometheus"],
     links: [{ label: "Source on GitHub", href: "https://github.com/monishchaparla/go-task-queue" }],
-    note: "In development.",
+    note: "Planned. Implementation not started yet.",
     hue: "linear-gradient(145deg,#0e7490 0%,#1f2937 55%,#0b0f14 100%)",
   },
   {

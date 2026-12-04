@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import {
   profile,
   projects,
@@ -57,6 +57,9 @@ function Hero() {
     <section id="top" className="relative flex min-h-[100svh] items-end overflow-hidden">
       <img
         src="/assets/hero.webp"
+        width={1920}
+        height={1081}
+        fetchPriority="high"
         alt="Chaparla Monish in a yellow shirt at the Andhra University gate at night"
         className="absolute inset-x-0 top-0 h-[56svh] w-full object-cover object-[70%_20%] md:inset-0 md:h-full md:object-[72%_30%]"
       />
@@ -70,7 +73,7 @@ function Hero() {
           className="max-w-2xl"
         >
           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-red">A portfolio series</p>
-          <h1 className="display text-[clamp(64px,13vw,160px)]">{profile.name}</h1>
+          <h1 className="display text-balance text-[clamp(64px,13vw,160px)]">{profile.name}</h1>
           <p className="mt-4 text-xl font-medium text-ink md:text-2xl">{profile.tagline}</p>
           <p className="mt-3 max-w-xl text-base text-muted md:text-lg">{profile.intro}</p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -103,7 +106,7 @@ function SectionHead({ kicker, title }: { kicker: string; title: string }) {
   return (
     <div className="mb-6">
       <p className="text-sm font-semibold uppercase tracking-[0.2em] text-red">{kicker}</p>
-      <h2 className="display mt-1 text-5xl md:text-6xl">{title}</h2>
+      <h2 className="display mt-1 text-balance text-5xl md:text-6xl">{title}</h2>
     </div>
   );
 }
@@ -113,16 +116,21 @@ function Originals({ onOpen }: { onOpen: (p: Project) => void }) {
     <section id="originals" className="py-20">
       <div className="wrap">
         <SectionHead kicker="Monish Originals" title="Projects" />
-        <div className="rail" role="list">
+        <ul className="rail">
           {projects.map((p, i) => (
+            <li key={p.id} className="poster-slot">
             <button
-              key={p.id}
-              role="listitem"
+              type="button"
               className="poster"
               style={{ background: p.hue }}
               onClick={() => onOpen(p)}
-              aria-label={`Open ${p.title}`}
+              aria-label={`${p.title}: open details${p.note ? ` (${p.note.replace(/\.$/, "")})` : ""}`}
             >
+              {p.note && (
+                <span className="absolute right-3 top-3 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
+                  {p.note.startsWith("Planned") ? "Planned" : "In progress"}
+                </span>
+              )}
               <span className="display absolute left-4 top-3 text-5xl text-white/25">{String(i + 1).padStart(2, "0")}</span>
               <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-5 pt-16">
                 <span className="block text-xs font-semibold uppercase tracking-widest text-white/70">{p.tag}</span>
@@ -130,8 +138,9 @@ function Originals({ onOpen }: { onOpen: (p: Project) => void }) {
                 <span className="mt-1 block text-sm text-white/70">{p.year}</span>
               </span>
             </button>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
@@ -217,7 +226,7 @@ function Contact() {
   return (
     <section id="contact" className="py-24">
       <div className="wrap text-center">
-        <h2 className="display text-[clamp(48px,9vw,110px)]">Ready for the next season?</h2>
+        <h2 className="display text-balance text-[clamp(48px,9vw,110px)]">Ready for the next season?</h2>
         <p className="mx-auto mt-4 max-w-xl text-lg text-muted">
           I'm looking for software development and machine learning internships. Send a message or grab my resume.
         </p>
@@ -244,13 +253,24 @@ function Contact() {
 }
 
 function Modal({ p, onClose }: { p: Project; onClose: () => void }) {
+  const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const opener = document.activeElement as HTMLElement | null;
+    box.current?.querySelector<HTMLElement>("button")?.focus();
+    const k = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return onClose();
+      if (e.key !== "Tab" || !box.current) return;
+      const f = box.current.querySelectorAll<HTMLElement>("a[href],button");
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
     window.addEventListener("keydown", k);
     document.body.style.overflow = "hidden";
     return () => {
       window.removeEventListener("keydown", k);
       document.body.style.overflow = "";
+      opener?.focus();
     };
   }, [onClose]);
   return (
@@ -262,31 +282,32 @@ function Modal({ p, onClose }: { p: Project; onClose: () => void }) {
       onClick={onClose}
     >
       <motion.div
+        ref={box}
         role="dialog"
         aria-modal="true"
         aria-label={p.title}
-        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl bg-panel"
+        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-xl bg-panel"
         initial={{ y: 30, scale: 0.97 }}
         animate={{ y: 0, scale: 1 }}
         exit={{ y: 20, opacity: 0 }}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="relative h-44 p-6" style={{ background: p.hue }}>
-          <button className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-black/60 text-xl" onClick={onClose} aria-label="Close">
+          <button type="button" className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-black/60 text-xl transition-colors hover:bg-black/80" onClick={onClose} aria-label="Close">
             ×
           </button>
           <p className="absolute bottom-6 left-6 right-6">
             <span className="block text-xs font-semibold uppercase tracking-widest text-white/80">{p.tag} · {p.year}</span>
-            <span className="display block text-5xl text-white">{p.title}</span>
+            <span className="display block text-balance text-5xl text-white">{p.title}</span>
           </p>
         </div>
         <div className="space-y-5 p-6">
           <p className="text-lg">{p.blurb}</p>
           {p.metrics && (
-            <ul className="flex gap-8">
+            <ul className="flex flex-wrap gap-x-8 gap-y-4">
               {p.metrics.map((m) => (
                 <li key={m.label}>
-                  <p className="display text-5xl text-red">{m.value}</p>
+                  <p className="display text-5xl tabular-nums text-red">{m.value}</p>
                   <p className="text-sm text-muted">{m.label}</p>
                 </li>
               ))}
@@ -323,7 +344,7 @@ function Modal({ p, onClose }: { p: Project; onClose: () => void }) {
 export default function App() {
   const [open, setOpen] = useState<Project | null>(null);
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <a href="#originals" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:p-3 focus:text-black">
         Skip to projects
       </a>
@@ -340,6 +361,6 @@ export default function App() {
         © {new Date().getFullYear()} {profile.name}. A personal portfolio, not affiliated with any streaming service.
       </footer>
       <AnimatePresence>{open && <Modal p={open} onClose={() => setOpen(null)} />}</AnimatePresence>
-    </>
+    </MotionConfig>
   );
 }

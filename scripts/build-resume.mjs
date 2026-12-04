@@ -29,7 +29,8 @@ const RESUME_PROJECTS = { carbontrace: 4, pathguard: 3, "health-buddy": 2 };
 const mainProjects = Object.keys(RESUME_PROJECTS).map((id) => projects.find((p) => p.id === id)).filter(Boolean);
 const projLine = (p) => p.stack.join(", ");
 // Other in-progress projects get one line each (title, stack, GitHub) to keep the page count at one.
-const inProgress = projects.filter((p) => p.note === "In development." && !(p.id in RESUME_PROJECTS));
+const inProgress = projects.filter((p) => p.note && !(p.id in RESUME_PROJECTS));
+const planned = (p) => p.note?.startsWith("Planned");
 const projectBullets = (p) => p.bullets.slice(0, RESUME_PROJECTS[p.id]);
 const projTitle = (p) => (p.note === "In development." ? `${p.title} (in progress)` : p.title);
 const linkLabel = (l) => (l.label.startsWith("Live") ? "Live: " : "") + short(l.href);
@@ -79,7 +80,7 @@ ${resume.education.map((e) => `<div class="row"><div><b>${esc(e.school)}</b> | $
 ${mainProjects.map((p) => `<div class="item"><div class="row"><div><b>${esc(projTitle(p))}</b> | ${esc(projLine(p))}</div><div>${p.year}</div></div>
 ${p.links.length ? `<div class="muted">${p.links.map((l) => link(linkLabel(l), l.href)).join("  |  ")}</div>` : ""}
 <ul>${projectBullets(p).map((b) => `<li>${esc(b)}</li>`).join("")}</ul></div>`).join("")}
-${inProgress.length ? `<div class="item"><b>Also in progress</b><ul>${inProgress.map((p) => `<li><b>${esc(p.title)}</b> | ${esc(projLine(p))}${p.links[0] ? ` | ${link(short(p.links[0].href), p.links[0].href)}` : ""}</li>`).join("")}</ul></div>` : ""}
+${inProgress.length ? `<div class="item"><b>In progress and planned</b><ul>${inProgress.map((p) => `<li><b>${esc(p.title)}${planned(p) ? " (planned)" : ""}</b> | ${esc(projLine(p))}${p.links[0] ? ` | ${link(short(p.links[0].href), p.links[0].href)}` : ""}</li>`).join("")}</ul></div>` : ""}
 
 <h2>Competitions</h2>
 <div class="item"><div class="row"><div><b>${esc(resume.competition.title)}</b> | ${esc(resume.competition.role)}</div><div>${resume.competition.year}</div></div>
@@ -155,10 +156,10 @@ const children = [
     ...(p.links.length ? [para(p.links.flatMap((l, i) => [i ? run("  |  ", { color: "888888" }) : run(""), linkRun(linkLabel(l), l.href)]))] : []),
     ...projectBullets(p).map(bullet),
   ]),
-  ...(inProgress.length ? [para([run("Also in progress", { bold: true })], { spacing: { before: 40, after: 20 } })] : []),
+  ...(inProgress.length ? [para([run("In progress and planned", { bold: true })], { spacing: { before: 40, after: 20 } })] : []),
   ...inProgress.map((p) => new Paragraph({
     bullet: { level: 0 }, spacing: { after: 20 },
-    children: [run(p.title, { bold: true }), run(" | " + projLine(p)), ...(p.links[0] ? [run(" | "), linkRun(short(p.links[0].href), p.links[0].href)] : [])],
+    children: [run(p.title + (planned(p) ? " (planned)" : ""), { bold: true }), run(" | " + projLine(p)), ...(p.links[0] ? [run(" | "), linkRun(short(p.links[0].href), p.links[0].href)] : [])],
   })),
   h2("Competitions"),
   rowTabbed([run(resume.competition.title, { bold: true }), run(" | " + resume.competition.role)], resume.competition.year),
