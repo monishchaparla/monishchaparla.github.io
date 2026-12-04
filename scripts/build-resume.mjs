@@ -25,7 +25,7 @@ const contact = [
 ];
 
 // Strongest first; the resume is kept to one page, so older projects live on the portfolio only.
-const RESUME_PROJECTS = { carbontrace: 4, pathguard: 3, "health-buddy": 2 };
+const RESUME_PROJECTS = { carbontrace: 4, pathguard: 3, "lsm-kv-store": 2, "health-buddy": 2 };
 const mainProjects = Object.keys(RESUME_PROJECTS).map((id) => projects.find((p) => p.id === id)).filter(Boolean);
 const projLine = (p) => p.stack.join(", ");
 // Other in-progress projects get one line each (title, stack, GitHub) to keep the page count at one.

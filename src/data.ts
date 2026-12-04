@@ -121,15 +121,24 @@ export const projects: Project[] = [
     title: "LSM key-value store in C++20",
     tag: "Systems · Storage engines",
     year: "2026",
-    blurb: "Planned: a key-value storage engine built on a log-structured merge-tree.",
+    blurb:
+      "An embedded key-value storage engine built on a log-structured merge-tree: write-ahead log, SSTables, Bloom filters and background compaction, with crash recovery tested at every step.",
     bullets: [
-      "Memtable plus a write-ahead log with CRC32 checksums for crash recovery.",
-      "SSTables with a sparse index and Bloom filters, merged by compaction.",
-      "Command-line interface and a benchmark harness.",
+      "Write-ahead log with a CRC32 per record; recovery replays it and stops cleanly at a torn or corrupt tail.",
+      "SSTables with a sparse index and per-table Bloom filters; leveled compaction on a background thread, with an atomic MANIFEST switch-over.",
+      "75 tests green under ASan+UBSan and TSan in CI: model check against std::map, byte-flip and truncation corruption tests, crash injection at 19 named points.",
+      "Benchmarked on one Windows desktop (GCC 16.2, 200,000 keys, 1 thread): 33,581 random writes/s; Bloom filters lift read-miss throughput from 13,346 to 262,349 ops/s.",
     ],
-    stack: ["C++20", "CMake", "GoogleTest", "GitHub Actions (ASan/UBSan)"],
-    links: [{ label: "Source on GitHub", href: "https://github.com/monishchaparla/lsm-kv-store" }],
-    note: "Planned. Implementation not started yet.",
+    stack: ["C++20", "CMake", "GoogleTest", "GitHub Actions (ASan/UBSan, TSan)"],
+    links: [
+      { label: "Project page", href: "https://lsm-kv-store.vercel.app" },
+      { label: "Source on GitHub", href: "https://github.com/monishchaparla/lsm-kv-store" },
+    ],
+    metrics: [
+      { label: "Tests passing (ASan+UBSan, TSan)", value: "75/75" },
+      { label: "Random writes/s (Windows, 1 thread)", value: "33,581" },
+      { label: "Read-miss speed-up from Bloom filters", value: "19.7x" },
+    ],
     hue: "linear-gradient(145deg,#0f766e 0%,#1f2937 55%,#0b0f14 100%)",
   },
   {
